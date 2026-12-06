@@ -1,0 +1,76 @@
+
+/* https://deev.is/cur.png
+/* https://g.deev.is/bliss.jpg
+https://thumb.wikimedia.org/wikipedia/it/thumb/4/48/Minecraft_logo.png/960px-Minecraft_logo.png?utm_source=it.wikipedia.org&utm_campaign=index&utm_content=thumbnail&_=20160106221917
+https://irv77.github.io/FnafLauncher/
+https://www.crazygames.com/game/buildnow-gg
+https://penalty-unlimited.inout.games/api/modes/game?gameMode=penalty-unlimited&operatorId=ee2013ed-e1f0-4d6e-97d2-f36619e2eb52&authToken=8a58949bc39a8f9c7fff388e88d52344&currency=USD&lang=en&_enableCanvasTestGrid=1&theme=&gameCustomizationId=&lobbyUrl=
+https://chicken-road.inout.games/api/modes/game?gameMode=chicken-road&operatorId=ee2013ed-e1f0-4d6e-97d2-f36619e2eb52&authToken=5b3872b4d0fbe05b2e30ec23c80b12a1&currency=USD&lang=en&theme=&gameCustomizationId=&lobbyUrl=
+*/
+
+/* font shi */
+image {
+    border-radius: 40px;
+
+}
+
+button {
+    cursor: url('https://deev.is/cur.png'), pointer;
+    border-radius: 40px;
+    background-color: rgb(85, 85, 85);
+    border: 10px;
+    border-color: white;
+}
+
+.inter {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 100;
+  font-style: normal;
+}
+
+body {
+    background-color: black;
+    color: rgb(208, 208, 208);
+}
+
+.title {
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: rgb(22, 22, 22);
+    color: rgb(206, 206, 206);
+    border-radius: 50px;
+    font-size: larger;
+    padding: 1px;
+}
+
+.title-list {
+    text-align: center;
+    font-size: large;
+    font-family: Inter;
+    padding: 5px;
+    text-align: display;
+
+}
+
+.list_buttons {
+    text-align: center;
+    font-size: larger;
+    color: rgb(188, 188, 188);
+    gap: 10px;
+}
+
+.copyright {
+    text-align: center;
+    font-size: larger;
+}
+
+.fondo {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: flex-end; /* spinge tutto a destra */
+  font-family: inter;
+}
