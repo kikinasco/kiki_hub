@@ -1,5 +1,9 @@
 /* =================================================================   CYBERPUNK FUTURISTIC THEME - LO SCOLARO V2.1 (MOBILE OPTIMIZED)   ================================================================ */
 
+*, body {
+  cursor: url('https://deev.is/cur.png'), pointer !important;
+}
+
 :root {
   --bg-core: #030309;
   --bg-surface: rgba(13, 13, 26, 0.85);
@@ -109,6 +113,7 @@ body > img {
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 20px;
   justify-items: center;
+  cursor: url('https://deev.is/cur.png'), pointer;
 }
 
 /* --- FUTURISTIC BUTTON CARDS --- */
