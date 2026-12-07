@@ -1,76 +1,109 @@
 
-/* https://deev.is/cur.png
-/* https://g.deev.is/bliss.jpg
-https://thumb.wikimedia.org/wikipedia/it/thumb/4/48/Minecraft_logo.png/960px-Minecraft_logo.png?utm_source=it.wikipedia.org&utm_campaign=index&utm_content=thumbnail&_=20160106221917
-https://irv77.github.io/FnafLauncher/
-https://www.crazygames.com/game/buildnow-gg
-https://penalty-unlimited.inout.games/api/modes/game?gameMode=penalty-unlimited&operatorId=ee2013ed-e1f0-4d6e-97d2-f36619e2eb52&authToken=8a58949bc39a8f9c7fff388e88d52344&currency=USD&lang=en&_enableCanvasTestGrid=1&theme=&gameCustomizationId=&lobbyUrl=
-https://chicken-road.inout.games/api/modes/game?gameMode=chicken-road&operatorId=ee2013ed-e1f0-4d6e-97d2-f36619e2eb52&authToken=5b3872b4d0fbe05b2e30ec23c80b12a1&currency=USD&lang=en&theme=&gameCustomizationId=&lobbyUrl=
-*/
-
-/* font shi */
-image {
-    border-radius: 40px;
-
-}
-
-button {
-    cursor: url('https://deev.is/cur.png'), pointer;
-    border-radius: 40px;
-    background-color: rgb(85, 85, 85);
-    border: 10px;
-    border-color: white;
-}
-
-.inter {
-  font-family: "Inter", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 100;
-  font-style: normal;
+:root {
+    --bg-color: #0f1115;
+    --card-bg: #161920;
+    --accent-color: #3b82f6;
+    --accent-hover: #2563eb;
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    --border-color: rgba(255, 255, 255, 0.08);
 }
 
 body {
-    background-color: black;
-    color: rgb(208, 208, 208);
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
 }
+
+img {
+    border-radius: 16px;
+    max-width: 100%;
+    height: auto;
+}
+
+button {
+    cursor: pointer;
+    border-radius: 12px;
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 12px 24px;
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+button:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
 
 .title {
     text-align: center;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: rgb(22, 22, 22);
-    color: rgb(206, 206, 206);
-    border-radius: 50px;
-    font-size: larger;
-    padding: 1px;
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    padding: 20px 30px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    margin-bottom: 20px;
+    width: 100%;
+    max-width: 600px;
+    box-sizing: border-box;
 }
 
 .title-list {
     text-align: center;
-    font-size: large;
-    font-family: Inter;
-    padding: 5px;
-    text-align: display;
-
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 15px;
 }
 
 .list_buttons {
-    text-align: center;
-    font-size: larger;
-    color: rgb(188, 188, 188);
-    gap: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 400px;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.list_buttons button {
+    width: 100%;
 }
 
 .copyright {
     text-align: center;
-    font-size: larger;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: auto;
+    padding-top: 20px;
 }
 
 .fondo {
   position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
+  bottom: 15px;
+  right: 15px;
   display: flex;
-  justify-content: flex-end; /* spinge tutto a destra */
-  font-family: inter;
+  justify-content: flex-end;
+  font-size: 0.9rem;
 }
