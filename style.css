@@ -1,109 +1,261 @@
+/* =================================================================at
+   CYBERPUNK FUTURISTIC THEME - LO SCOLARO V2.0
+   ================================================================ */
 
 :root {
-    --bg-color: #0f1115;
-    --card-bg: #161920;
-    --accent-color: #3b82f6;
-    --accent-hover: #2563eb;
-    --text-main: #f3f4f6;
-    --text-muted: #9ca3af;
-    --border-color: rgba(255, 255, 255, 0.08);
+  --bg-core: #030309;
+  --bg-surface: rgba(13, 13, 26, 0.75);
+  --neon-cyan: #00f3ff;
+  --neon-pink: #ff0055;
+  --neon-purple: #9d00ff;
+  --neon-green: #00ff66;
+  --text-main: #e0e6ed;
+  --text-muted: #8a99ad;
+  --font-primary: 'Inter', sans-serif;
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --glow-cyan: 0 0 20px rgba(0, 243, 255, 0.4);
+  --glow-pink: 0 0 20px rgba(255, 0, 85, 0.4);
+}
+
+/* --- RESET & BASE STYLES --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    background-color: var(--bg-color);
-    color: var(--text-main);
-    font-family: "Inter", system-ui, -apple-system, sans-serif;
-    margin: 0;
-    padding: 40px 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: 100vh;
-    box-sizing: border-box;
-}
-
-img {
-    border-radius: 16px;
-    max-width: 100%;
-    height: auto;
-}
-
-button {
-    cursor: pointer;
-    border-radius: 12px;
-    background-color: var(--card-bg);
-    color: var(--text-main);
-    border: 1px solid var(--border-color);
-    padding: 12px 24px;
-    font-family: inherit;
-    font-weight: 500;
-    font-size: 0.95rem;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-button:hover {
-    background-color: var(--accent-color);
-    border-color: var(--accent-color);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
-}
-
-button:active {
-    transform: translateY(0);
-}
-
-
-.title {
-    text-align: center;
-    background-color: var(--card-bg);
-    color: var(--text-main);
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-    font-size: 1.5rem;
-    font-weight: 600;
-    padding: 20px 30px;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
-    margin-bottom: 20px;
-    width: 100%;
-    max-width: 600px;
-    box-sizing: border-box;
-}
-
-.title-list {
-    text-align: center;
-    font-size: 1rem;
-    color: var(--text-muted);
-    margin-bottom: 15px;
-}
-
-.list_buttons {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    max-width: 400px;
-    gap: 12px;
-    margin: 20px 0;
-}
-
-.list_buttons button {
-    width: 100%;
-}
-
-.copyright {
-    text-align: center;
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    margin-top: auto;
-    padding-top: 20px;
-}
-
-.fondo {
-  position: fixed;
-  bottom: 15px;
-  right: 15px;
+  background-color: var(--bg-core);
+  color: var(--text-main);
+  font-family: var(--font-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
   display: flex;
-  justify-content: flex-end;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+/* Background Animated Grid & Scanlines Effect */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: 
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+    linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+  z-index: 999;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: -50%; left: -50%; width: 200%; height: 200%;
+  background: radial-gradient(circle at center, rgba(0, 243, 255, 0.05) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* --- HEADER / TOP IMAGE --- */
+body > img {
+  border-radius: 16px;
+  border: 2px solid var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+  margin-bottom: 30px;
+  max-width: 100%;
+  height: auto;
+  transition: var(--transition-smooth);
+}
+
+body > img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 35px rgba(0, 243, 255, 0.7);
+}
+
+/* --- TITLE SECTION --- */
+.title-list {
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.title-list h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: #fff;
+  text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan), 0 0 40px var(--neon-cyan);
+  animation: textPulse 3s infinite alternate;
+}
+
+@keyframes textPulse {
+  0% { text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan); }
+  100% { text-shadow: 0 0 15px var(--neon-pink), 0 0 30px var(--neon-pink), 0 0 50px var(--neon-pink); }
+}
+
+/* --- GAMES GRID CONTAINER --- */
+.games {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 50px auto;
+}
+
+.list_button {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  justify-items: center;
+}
+
+/* --- FUTURISTIC BUTTON CARDS --- */
+.list_button button {
+  background: var(--bg-surface);
+  border: 1px solid rgba(0, 243, 255, 0.3);
+  border-radius: 20px;
+  padding: 20px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 340px;
+  min-height: 280px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Holographic corner accents */
+.list_button button::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.list_button button:hover::before {
+  transform: translateX(100%);
+}
+
+.list_button button:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 12px 40px rgba(0, 243, 255, 0.25), inset 0 0 15px rgba(0, 243, 255, 0.15);
+}
+
+.list_button button img {
+  max-width: 100%;
+  height: 140px;
+  object-fit: contain;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  transition: var(--transition-smooth);
+  filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5));
+}
+
+.list_button button:hover img {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 12px var(--neon-cyan));
+}
+
+.list_button button h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: var(--transition-smooth);
+}
+
+.list_button button:hover h2 {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 8px var(--neon-cyan);
+}
+
+/* --- FONDO & GOON CORNER --- */
+.fondo {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 40px 0;
+}
+
+.goon-corner {
+  background: linear-gradient(135deg, rgba(157, 0, 255, 0.1), rgba(255, 0, 85, 0.1));
+  border: 1px solid rgba(255, 0, 85, 0.4);
+  border-radius: 24px;
+  padding: 30px;
+  text-align: center;
+  backdrop-filter: blur(16px);
+  box-shadow: var(--glow-pink);
+  max-width: 400px;
+  width: 100%;
+  transition: var(--transition-smooth);
+}
+
+.goon-corner:hover {
+  border-color: var(--neon-pink);
+  box-shadow: 0 0 30px rgba(255, 0, 85, 0.6);
+  transform: scale(1.03);
+}
+
+.goon-corner img {
+  border-radius: 50%;
+  border: 3px solid var(--neon-pink);
+  box-shadow: var(--glow-pink);
+  margin-bottom: 20px;
+  object-fit: cover;
+  width: 180px;
+  height: 180px;
+}
+
+.goon-corner h1 {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px var(--neon-pink);
+}
+
+/* --- COPYRIGHT FOOTER --- */
+.copyright {
+  margin-top: auto;
+  padding: 20px 0;
+  text-align: center;
+  color: var(--text-muted);
   font-size: 0.9rem;
+  letter-spacing: 1px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  width: 100%;
+}
+
+.copyright p {
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+}
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 768px) {
+  body {
+    padding: 20px 10px;
+  }
+  
+  .list_button {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .list_button button {
+    max-width: 100%;
+  }
 }
